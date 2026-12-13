@@ -216,7 +216,7 @@ def test_latency_recorded_at_completion_not_at_print_time():
     w, _, outq, _ = make_worker([FakeEngine("deepl", delay=0.1)])
     w.process(T(1, Kind.FINAL, "hello", origin=time.monotonic()))
     o = drain(outq)[0]; time.sleep(0.5)
-    assert 0.1 <= o.latency < 0.4                      # 0.5초 뒤에 꺼내 봐도 값이 변하지 않음
+    assert 0.08 <= o.latency < 0.4                     # 0.5초 뒤에 꺼내 봐도 값이 변하지 않음 (Windows 타이머 오차 허용)
 
 def test_warmup_sends_one_short_request_and_ignores_failure():
     d = FakeEngine("deepl"); TranslationRouter([d]).warmup()
