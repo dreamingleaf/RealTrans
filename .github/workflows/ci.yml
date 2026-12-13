@@ -1,0 +1,23 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  test:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -r realtrans/requirements.txt pytest-cov
+      - name: Regression test (단위 테스트 + 커버리지)
+        env:
+          QT_QPA_PLATFORM: offscreen
+        run: python -m pytest realtrans/tests -q --cov=realtrans --cov-report=term --cov-report=xml
+      - uses: actions/upload-artifact@v4
+        with:
+          name: coverage
+          path: coverage.xml

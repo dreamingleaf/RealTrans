@@ -1,0 +1,3 @@
+# NVIDIA GPU(CUDA)로 음성 인식을 가속하려면 추가로 설치 (없으면 CPU로 자동 동작)
+nvidia-cublas-cu12
+nvidia-cudnn-cu12

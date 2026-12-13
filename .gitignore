@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.coverage
+build/
+dist/
+*.spec.bak
+.venv/
+venv/
+# 개인 설정·API 키·이력은 저장소에 올리지 않는다
+config.json
+*.log
+history/
+.env
